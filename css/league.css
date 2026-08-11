@@ -1,0 +1,240 @@
+/* ============================================================================
+   The LEAGUE Design System v1.0 — base and components
+   Hand-written. Imports the generated token layer.
+
+   Import order matters. Nothing here should be overridden by a second token
+   system; see README, "One token system only".
+   ========================================================================= */
+
+@import "./fonts.css";
+@import "../tokens/tokens.css";
+@import "./class-tags.css";
+
+/* --------------------------------------------------------------- reset --- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--color-surface-default);
+  color: var(--color-text-body);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  line-height: var(--font-line-height-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { max-width: 100%; }
+
+:focus-visible {
+  outline: 2px solid var(--color-action-default);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------ typography --- */
+
+h1, h2, h3, .display {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-heading);
+  letter-spacing: var(--font-letter-spacing-display);
+  color: var(--color-text-default);
+  margin: 0 0 var(--space-md);
+  text-wrap: balance;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-family-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-line-height-tight);
+  color: var(--color-text-default);
+  margin: 0 0 var(--space-sm);
+}
+
+.display { font-size: clamp(36px, 6vw, 60px); font-weight: var(--font-weight-bold); }
+h1 { font-size: clamp(32px, 5vw, 48px); }
+h2 { font-size: clamp(26px, 4vw, 36px); }
+h3 { font-size: clamp(22px, 3vw, 30px); }
+h4 { font-size: var(--font-size-lg); }
+h5 { font-size: var(--font-size-md); }
+h6 { font-size: var(--font-size-sm); }
+
+p, ul, ol { margin: 0 0 var(--space-md); max-width: var(--layout-measure); }
+
+.lead     { font-size: var(--font-size-md); color: var(--color-text-body); }
+.small    { font-size: var(--font-size-xs); }
+.muted    { color: var(--color-text-muted); }
+.eyebrow  {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--font-letter-spacing-caps);
+  text-transform: uppercase;
+  color: var(--color-action-default);
+  margin: 0 0 var(--space-xs);
+}
+
+a {
+  color: var(--color-action-default);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover { color: var(--color-action-hover); }
+
+/* Peach-strong is the hero gradient terminus. Action default measures 3.90:1
+   there, so links darken one step. This is a rule, not a preference. */
+.surface-peach-strong a,
+.hero__gradient a { color: var(--color-action-hover); }
+
+/* --------------------------------------------------------------- layout --- */
+
+.container {
+  width: 100%;
+  max-width: var(--layout-container);
+  margin-inline: auto;
+  padding-inline: var(--space-lg);
+}
+
+.section        { padding-block: var(--space-3xl); }
+.section--tight { padding-block: var(--space-2xl); }
+
+.surface-alt           { background: var(--color-surface-alt); }
+.surface-subtle        { background: var(--color-surface-subtle); }
+.surface-peach         { background: var(--color-surface-peach); }
+.surface-peach-strong  { background: var(--color-surface-peach-strong); }
+
+.hero__gradient {
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0) 0%,
+    var(--color-surface-peach-strong) 100%);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.stack > * + * { margin-top: var(--space-md); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+
+/* -------------------------------------------------------------- buttons --- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  min-height: 44px;                       /* touch target */
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-body);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.button--primary {
+  background: var(--color-action-default);
+  color: var(--color-action-on);
+}
+.button--primary:hover  { background: var(--color-action-hover); color: var(--color-action-on); }
+.button--primary:active { background: var(--color-action-press); }
+
+.button--secondary {
+  background: transparent;
+  color: var(--color-action-default);
+  border-color: var(--color-action-default);
+}
+.button--secondary:hover {
+  background: var(--color-action-default);
+  color: var(--color-action-on);
+}
+
+.button--quiet { background: transparent; color: var(--color-action-default); padding-inline: var(--space-sm); }
+.button--quiet:hover { background: var(--color-brand-orange-soft); }
+
+.button:disabled, .button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------------------------------------------------------------- cards --- */
+
+.card {
+  background: var(--color-surface-default);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+.card__title { margin-bottom: var(--space-xs); }
+.card__meta  { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+.card > :last-child { margin-bottom: 0; }
+
+/* --------------------------------------------------------------- tables --- */
+
+.table { width: 100%; border-collapse: collapse; font-size: var(--font-size-xs); }
+.table th, .table td {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--color-border-default);
+}
+.table th {
+  font-family: var(--font-family-display);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-default);
+  letter-spacing: var(--font-letter-spacing-caps);
+  text-transform: uppercase;
+  font-size: var(--font-size-2xs);
+}
+.table tbody tr:nth-child(even) { background: var(--color-surface-table-alt); }
+
+/* --------------------------------------------------------------- inputs --- */
+
+.field { display: grid; gap: var(--space-2xs); margin-bottom: var(--space-md); }
+.field__label { font-size: var(--font-size-xs); font-weight: var(--font-weight-medium); color: var(--color-text-default); }
+.field__hint  { font-size: var(--font-size-2xs); color: var(--color-text-muted); }
+
+.input, .select, .textarea {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-default);
+  background: var(--color-surface-default);
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+}
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible {
+  border-color: var(--color-action-default);
+  box-shadow: var(--shadow-focus);
+  outline: none;
+}
+
+/* ------------------------------------------------------------- utilities --- */
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute; left: var(--space-md); top: -100px;
+  background: var(--color-action-default); color: var(--color-action-on);
+  padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
+  z-index: 100;
+}
+.skip-link:focus { top: var(--space-md); }

@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The LEAGUE Design System v1.0</title>
+<link rel="stylesheet" href="./css/league.css">
+<style>
+  body { padding-bottom: var(--space-3xl); }
+  .ds-nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-border-default); }
+  .ds-nav .container { display: flex; gap: var(--space-md); flex-wrap: wrap;
+    padding-block: var(--space-sm); font-size: var(--font-size-xs); }
+  .ds-nav a { text-decoration: none; }
+  section { scroll-margin-top: 64px; padding-block: var(--space-2xl);
+    border-top: 1px solid var(--color-border-default); }
+  .ds-swatch { display: flex; gap: var(--space-md); align-items: flex-start;
+    padding: var(--space-sm) 0; }
+  .ds-chip { width: 56px; height: 56px; border-radius: var(--radius-sm); flex: none;
+    border: 1px solid rgba(0,0,0,.10); }
+  .ds-chip--sm { width: 20px; height: 20px; display: inline-block; vertical-align: middle;
+    border-radius: var(--radius-xs); }
+  .ds-swatch__body { display: flex; flex-direction: column; gap: 2px; font-size: var(--font-size-xs); }
+  .ds-swatch__body code { font-size: var(--font-size-xs); color: var(--color-text-default); }
+  .ds-hex { font-family: var(--font-family-mono); color: var(--color-text-muted); }
+  .ds-ratio { color: var(--color-state-success); font-weight: var(--font-weight-medium); }
+  .ds-ratio.ds-warn { color: var(--color-state-danger); }
+  .ds-note { color: var(--color-text-muted); max-width: 54ch; }
+  .ds-role { color: var(--color-text-muted); font-style: italic; }
+  .ds-cols { display: grid; gap: var(--space-lg) var(--space-2xl);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .ds-bar { display: inline-block; height: 12px; background: var(--color-action-default);
+    border-radius: var(--radius-full); }
+  .ds-radius { display: inline-block; width: 56px; height: 40px;
+    background: var(--color-brand-orange-soft); border: 1px solid var(--color-brand-orange); }
+  .ds-tagrow { margin-bottom: var(--space-lg); }
+  .ds-do, .ds-dont { border-left: 3px solid; padding: var(--space-sm) var(--space-md);
+    margin-bottom: var(--space-sm); font-size: var(--font-size-xs); }
+  .ds-do { border-color: var(--color-state-success); background: #EEF9F4; }
+  .ds-dont { border-color: var(--color-state-danger); background: #FCEFEE; }
+  .ds-demo { border: 1px dashed var(--color-border-strong); border-radius: var(--radius-md);
+    padding: var(--space-lg); margin-bottom: var(--space-md); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" data-generated-by="tools/build.py">
+<!-- Lucide v1.31.0, ISC licence. Icon = class identity. -->
+  <symbol id="tag-award" viewBox="0 0 24 24">
+    <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+    <circle cx="12" cy="8" r="6" />
+  </symbol>
+  <symbol id="tag-bot" viewBox="0 0 24 24">
+    <path d="M12 8V4H8" />
+    <rect width="16" height="12" x="4" y="8" rx="2" />
+    <path d="M2 14h2" />
+    <path d="M20 14h2" />
+    <path d="M15 13v2" />
+    <path d="M9 13v2" />
+  </symbol>
+  <symbol id="tag-braces" viewBox="0 0 24 24">
+    <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" />
+    <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" />
+  </symbol>
+  <symbol id="tag-brain-circuit" viewBox="0 0 24 24">
+    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+    <path d="M9 13a4.5 4.5 0 0 0 3-4" />
+    <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+    <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+    <path d="M6 18a4 4 0 0 1-1.967-.516" />
+    <path d="M12 13h4" />
+    <path d="M12 18h6a2 2 0 0 1 2 2v1" />
+    <path d="M12 8h8" />
+    <path d="M16 8V5a2 2 0 0 1 2-2" />
+    <circle cx="16" cy="13" r=".5" />
+    <circle cx="18" cy="3" r=".5" />
+    <circle cx="20" cy="21" r=".5" />
+    <circle cx="20" cy="8" r=".5" />
+  </symbol>
+  <symbol id="tag-briefcase" viewBox="0 0 24 24">
+    <path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+    <rect width="20" height="14" x="2" y="6" rx="2" />
+  </symbol>
+  <symbol id="tag-chevrons-up" viewBox="0 0 24 24">
+    <path d="m17 11-5-5-5 5" />
+    <path d="m17 18-5-5-5 5" />
+  </symbol>
+  <symbol id="tag-clipboard-check" viewBox="0 0 24 24">
+    <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+    <path d="m9 14 2 2 4-4" />
+  </symbol>
+  <symbol id="tag-coffee" viewBox="0 0 24 24">
+    <path d="M10 2v2" />
+    <path d="M14 2v2" />
+    <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+    <path d="M6 2v2" />
+  </symbol>
+  <symbol id="tag-compass" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" />
+    <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+  </symbol>
+  <symbol id="tag-cpu" viewBox="0 0 24 24">
+    <path d="M12 20v2" />
+    <path d="M12 2v2" />
+    <path d="M17 20v2" />
+    <path d="M17 2v2" />
+    <path d="M2 12h2" />
+    <path d="M2 17h2" />
+    <path d="M2 7h2" />
+    <path d="M20 12h2" />
+    <path d="M20 17h2" />
+    <path d="M20 7h2" />
+    <path d="M7 20v2" />
+    <path d="M7 2v2" />
+    <rect x="4" y="4" width="16" height="16" rx="2" />
+    <rect x="8" y="8" width="8" height="8" rx="1" />
+  </symbol>
+  <symbol id="tag-dice-5" viewBox="0 0 24 24">
+    <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+    <path d="M16 8h.01" />
+    <path d="M8 8h.01" />
+    <path d="M8 16h.01" />
+    <path d="M16 16h.01" />
+    <path d="M12 12h.01" />
+  </symbol>
+  <symbol id="tag-fan" viewBox="0 0 24 24">
+    <path d="M10.827 16.379a6.082 6.082 0 0 1-8.618-7.002l5.412 1.45a6.082 6.082 0 0 1 7.002-8.618l-1.45 5.412a6.082 6.082 0 0 1 8.618 7.002l-5.412-1.45a6.082 6.082 0 0 1-7.002 8.618l1.45-5.412Z" />
+    <path d="M12 12v.01" />
+  </symbol>
+  <symbol id="tag-flame" viewBox="0 0 24 24">
+    <path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4" />
+  </symbol>
+  <symbol id="tag-flask-conical" viewBox="0 0 24 24">
+    <path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2" />
+    <path d="M6.453 15h11.094" />
+    <path d="M8.5 2h7" />
+  </symbol>
+  <symbol id="tag-gamepad-2" viewBox="0 0 24 24">
+    <line x1="6" x2="10" y1="11" y2="11" />
+    <line x1="8" x2="8" y1="9" y2="13" />
+    <line x1="15" x2="15.01" y1="12" y2="12" />
+    <line x1="18" x2="18.01" y1="10" y2="10" />
+    <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" />
+  </symbol>
+  <symbol id="tag-gift" viewBox="0 0 24 24">
+    <path d="M12 7v14" />
+    <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" />
+    <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" />
+    <rect x="3" y="7" width="18" height="4" rx="1" />
+  </symbol>
+  <symbol id="tag-hard-hat" viewBox="0 0 24 24">
+    <path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" />
+    <path d="M14 6a6 6 0 0 1 6 6v3" />
+    <path d="M4 15v-3a6 6 0 0 1 6-6" />
+    <rect x="2" y="15" width="20" height="4" rx="1" />
+  </symbol>
+  <symbol id="tag-joystick" viewBox="0 0 24 24">
+    <path d="M21 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2Z" />
+    <path d="M6 15v-2" />
+    <path d="M12 15V9" />
+    <circle cx="12" cy="6" r="3" />
+  </symbol>
+  <symbol id="tag-layout-template" viewBox="0 0 24 24">
+    <rect width="18" height="7" x="3" y="3" rx="1" />
+    <rect width="9" height="7" x="3" y="14" rx="1" />
+    <rect width="5" height="7" x="16" y="14" rx="1" />
+  </symbol>
+  <symbol id="tag-microscope" viewBox="0 0 24 24">
+    <path d="M6 18h8" />
+    <path d="M3 22h18" />
+    <path d="M14 22a7 7 0 1 0 0-14h-1" />
+    <path d="M9 14h2" />
+    <path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" />
+    <path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" />
+  </symbol>
+  <symbol id="tag-monitor-play" viewBox="0 0 24 24">
+    <path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" />
+    <path d="M12 17v4" />
+    <path d="M8 21h8" />
+    <rect x="2" y="3" width="20" height="14" rx="2" />
+  </symbol>
+  <symbol id="tag-orbit" viewBox="0 0 24 24">
+    <path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+    <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+    <circle cx="12" cy="12" r="3" />
+    <circle cx="19" cy="5" r="2" />
+    <circle cx="5" cy="19" r="2" />
+  </symbol>
+  <symbol id="tag-printer" viewBox="0 0 24 24">
+    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+    <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+    <rect x="6" y="14" width="12" height="8" rx="1" />
+  </symbol>
+  <symbol id="tag-rocket" viewBox="0 0 24 24">
+    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+    <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+  </symbol>
+  <symbol id="tag-snowflake" viewBox="0 0 24 24">
+    <path d="m10 20-1.25-2.5L6 18" />
+    <path d="M10 4 8.75 6.5 6 6" />
+    <path d="m14 20 1.25-2.5L18 18" />
+    <path d="m14 4 1.25 2.5L18 6" />
+    <path d="m17 21-3-6h-4" />
+    <path d="m17 3-3 6 1.5 3" />
+    <path d="M2 12h6.5L10 9" />
+    <path d="m20 10-1.5 2 1.5 2" />
+    <path d="M22 12h-6.5L14 15" />
+    <path d="m4 10 1.5 2L4 14" />
+    <path d="m7 21 3-6-1.5-3" />
+    <path d="m7 3 3 6h4" />
+  </symbol>
+  <symbol id="tag-sparkles" viewBox="0 0 24 24">
+    <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+    <path d="M20 2v4" />
+    <path d="M22 4h-4" />
+    <circle cx="4" cy="20" r="2" />
+  </symbol>
+  <symbol id="tag-stethoscope" viewBox="0 0 24 24">
+    <path d="M11 2v2" />
+    <path d="M5 2v2" />
+    <path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1" />
+    <path d="M8 15a6 6 0 0 0 12 0v-3" />
+    <circle cx="20" cy="10" r="2" />
+  </symbol>
+  <symbol id="tag-trophy" viewBox="0 0 24 24">
+    <path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+    <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+    <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+    <path d="M4 22h16" />
+    <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+    <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />
+  </symbol>
+  <symbol id="tag-wrench" viewBox="0 0 24 24">
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+  </symbol>
+</svg>
+
+
+<header class="hero__gradient">
+  <div class="container section--tight">
+    <p class="eyebrow">Version 1.0 · 2026-08-11</p>
+    <h1 class="display">The LEAGUE Design System</h1>
+    <p class="lead">One package: tokens, stylesheet, class-tag system, and the rules that
+    explain why each value is what it is. Every colour pairing on this page was computed,
+    not asserted — run <code>tools/build.py</code> to re-verify.</p>
+  </div>
+</header>
+
+<nav class="ds-nav" aria-label="Sections">
+  <div class="container">
+    <a href="#colour">Colour</a>
+    <a href="#type">Type</a>
+    <a href="#space">Space &amp; shape</a>
+    <a href="#components">Components</a>
+    <a href="#tags">Class tags</a>
+    <a href="#logo">Logo</a>
+    <a href="#open">Open questions</a>
+  </div>
+</nav>
+
+<main id="main" class="container">
+
+<section id="colour">
+  <h2>Colour</h2>
+  <p>Two orange values do two different jobs. Brand orange is the identity; it measures
+  2.92:1 on white and can never carry text or a button label. Action orange is the
+  interactive colour and passes at every size.</p>
+
+  <div class="ds-do"><strong>Do</strong> use <code>--color-action-default</code> for
+  buttons, links and focus rings.</div>
+  <div class="ds-dont"><strong>Never</strong> put white text on
+  <code>--color-brand-orange</code>. That pairing is the reason this system exists.</div>
+
+  <div class="ds-cols">
+    <div><h4>Brand — identity and fills only</h4><div class="ds-swatch">
+      <div class="ds-chip" style="background:#F37121"></div>
+      <div class="ds-swatch__body">
+        <code>--color-brand-orange</code>
+        <span class="ds-hex">#F37121</span>
+        <span class="ds-role">fill only — never text</span>
+        <span class="ds-note">Identity orange. Fills, logo, large graphics. NEVER for text or button labels — 2.92:1 on white.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FFD4A3"></div>
+      <div class="ds-swatch__body">
+        <code>--color-brand-orange-light</code>
+        <span class="ds-hex">#FFD4A3</span>
+        <span class="ds-role">fill only — never text</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:rgba(243, 113, 33, 0.14)"></div>
+      <div class="ds-swatch__body">
+        <code>--color-brand-orange-soft</code>
+        <span class="ds-hex">rgba(243, 113, 33, 0.14)</span>
+        <span class="ds-role">fill only — never text</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#5D5FEF"></div>
+      <div class="ds-swatch__body">
+        <code>--color-brand-indigo</code>
+        <span class="ds-hex">#5D5FEF</span>
+        <span class="ds-role">fill only — never text</span>
+        <span class="ds-note">Secondary identity. Fills and large graphics.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:rgba(93, 95, 239, 0.22)"></div>
+      <div class="ds-swatch__body">
+        <code>--color-brand-indigo-soft</code>
+        <span class="ds-hex">rgba(93, 95, 239, 0.22)</span>
+        <span class="ds-role">fill only — never text</span>
+        
+      </div>
+    </div></div>
+    <div><h4>Action — interactive</h4><div class="ds-swatch">
+      <div class="ds-chip" style="background:#B94C0A"></div>
+      <div class="ds-swatch__body">
+        <code>--color-action-default</code>
+        <span class="ds-hex">#B94C0A</span>
+        <span class="ds-ratio">5.12:1 on white</span>
+        <span class="ds-note">Buttons, links, focus rings.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#A34309"></div>
+      <div class="ds-swatch__body">
+        <code>--color-action-hover</code>
+        <span class="ds-hex">#A34309</span>
+        <span class="ds-ratio">6.24:1 on white</span>
+        <span class="ds-note">Hover/active, and the required link colour on peach-strong (#FCDAC5), where the default measures 3.90:1.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#963C06"></div>
+      <div class="ds-swatch__body">
+        <code>--color-action-press</code>
+        <span class="ds-hex">#963C06</span>
+        <span class="ds-ratio">7.13:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FFFFFF"></div>
+      <div class="ds-swatch__body">
+        <code>--color-action-on</code>
+        <span class="ds-hex">#FFFFFF</span>
+        <span class="ds-role">foreground on dark/action surfaces</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#5457ED"></div>
+      <div class="ds-swatch__body">
+        <code>--color-action-indigo</code>
+        <span class="ds-hex">#5457ED</span>
+        <span class="ds-ratio">5.30:1 on white</span>
+        <span class="ds-note">Indigo when used as text or an icon. Brand indigo is only 4.48:1 on surface-alt.</span>
+      </div>
+    </div></div>
+    <div><h4>Text</h4><div class="ds-swatch">
+      <div class="ds-chip" style="background:#1B1C1D"></div>
+      <div class="ds-swatch__body">
+        <code>--color-text-default</code>
+        <span class="ds-hex">#1B1C1D</span>
+        <span class="ds-ratio">17.07:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#494C4E"></div>
+      <div class="ds-swatch__body">
+        <code>--color-text-body</code>
+        <span class="ds-hex">#494C4E</span>
+        <span class="ds-ratio">8.65:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#6B6E73"></div>
+      <div class="ds-swatch__body">
+        <code>--color-text-muted</code>
+        <span class="ds-hex">#6B6E73</span>
+        <span class="ds-ratio">5.12:1 on white</span>
+        <span class="ds-note">Replaces #85888C, which measured 3.56:1 on white.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FFFFFF"></div>
+      <div class="ds-swatch__body">
+        <code>--color-text-inverse</code>
+        <span class="ds-hex">#FFFFFF</span>
+        <span class="ds-role">foreground on dark/action surfaces</span>
+        
+      </div>
+    </div></div>
+    <div><h4>Surfaces</h4><div class="ds-swatch">
+      <div class="ds-chip" style="background:#FFFFFF"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-default</code>
+        <span class="ds-hex">#FFFFFF</span>
+        <span class="ds-role">background</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#F6F6FA"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-alt</code>
+        <span class="ds-hex">#F6F6FA</span>
+        <span class="ds-role">background</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FDF4EC"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-subtle</code>
+        <span class="ds-hex">#FDF4EC</span>
+        <span class="ds-role">background</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FFF2E8"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-peach</code>
+        <span class="ds-hex">#FFF2E8</span>
+        <span class="ds-role">background</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#FCDAC5"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-peach-strong</code>
+        <span class="ds-hex">#FCDAC5</span>
+        <span class="ds-role">background</span>
+        <span class="ds-note">Hero gradient terminus. Text on this surface must use action.hover or darker.</span>
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#F2F2FF"></div>
+      <div class="ds-swatch__body">
+        <code>--color-surface-table-alt</code>
+        <span class="ds-hex">#F2F2FF</span>
+        <span class="ds-role">background</span>
+        
+      </div>
+    </div></div>
+    <div><h4>Borders and state</h4><div class="ds-swatch">
+      <div class="ds-chip" style="background:#E2E2E2"></div>
+      <div class="ds-swatch__body">
+        <code>--color-border-default</code>
+        <span class="ds-hex">#E2E2E2</span>
+        <span class="ds-role">borders and rules</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#C7C7CC"></div>
+      <div class="ds-swatch__body">
+        <code>--color-border-strong</code>
+        <span class="ds-hex">#C7C7CC</span>
+        <span class="ds-role">borders and rules</span>
+        
+      </div>
+    </div><div class="ds-swatch">
+      <div class="ds-chip" style="background:#1B7A4B"></div>
+      <div class="ds-swatch__body">
+        <code>--color-state-success</code>
+        <span class="ds-hex">#1B7A4B</span>
+        <span class="ds-ratio">5.34:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#8A5A00"></div>
+      <div class="ds-swatch__body">
+        <code>--color-state-warning</code>
+        <span class="ds-hex">#8A5A00</span>
+        <span class="ds-ratio">5.93:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#B3261E"></div>
+      <div class="ds-swatch__body">
+        <code>--color-state-danger</code>
+        <span class="ds-hex">#B3261E</span>
+        <span class="ds-ratio">6.54:1 on white</span>
+        
+      </div>
+    </div>
+<div class="ds-swatch">
+      <div class="ds-chip" style="background:#1F7A88"></div>
+      <div class="ds-swatch__body">
+        <code>--color-state-info</code>
+        <span class="ds-hex">#1F7A88</span>
+        <span class="ds-ratio">5.00:1 on white</span>
+        
+      </div>
+    </div></div>
+  </div>
+
+  <h3>The peach-strong rule</h3>
+  <p>The hero gradient ends at <code>--color-surface-peach-strong</code>. Action orange
+  measures 3.90:1 against it — a fail. Links inside
+  <code>.hero__gradient</code> or <code>.surface-peach-strong</code> therefore shift to
+  <code>--color-action-hover</code>, which measures 4.75:1.
+  <code>league.css</code> does this automatically.</p>
+</section>
+
+<section id="type">
+  <h2>Type</h2>
+  <p><strong>Barlow Semi Condensed</strong> for display and h1–h3.
+  <strong>Inter</strong> for body. Trade Gothic was specified in two previous guides for a
+  decade and never licensed for web, so it was an unfollowable rule; Barlow Semi Condensed
+  is the closest freely licensed equivalent.</p>
+  <p>Body line height is <strong>1.55</strong>. The 2024 guide's 20/24 (1.2) and 14/16
+  (1.14) are too tight to read at length.</p>
+
+  <div class="ds-demo">
+    <p class="eyebrow">Eyebrow</p>
+    <h1>Headline in Barlow Semi Condensed</h1>
+    <h3>A subhead, same family</h3>
+    <p class="lead">Lead paragraph in Inter at 18px.</p>
+    <p>Body copy in Inter at 16px with a line height of 1.55 and a measure capped at 68
+    characters, because a line longer than that loses the reader on the return sweep.</p>
+    <p class="small muted">Muted small text — 5.12:1, replacing
+    the old #85888C at 3.56:1.</p>
+  </div>
+
+  <table class="table"><thead><tr><th>Token</th><th>Size</th><th>Sample</th></tr></thead>
+  <tbody><tr><td><code>--font-size-2xs</code></td><td>12px</td><td style="font-size:12px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-xs</code></td><td>14px</td><td style="font-size:14px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-sm</code></td><td>16px</td><td style="font-size:16px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-md</code></td><td>18px</td><td style="font-size:18px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-lg</code></td><td>20px</td><td style="font-size:20px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-xl</code></td><td>24px</td><td style="font-size:24px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-2xl</code></td><td>30px</td><td style="font-size:30px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-3xl</code></td><td>36px</td><td style="font-size:36px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-4xl</code></td><td>48px</td><td style="font-size:48px;line-height:1.2">Ag</td></tr>
+<tr><td><code>--font-size-5xl</code></td><td>60px</td><td style="font-size:60px;line-height:1.2">Ag</td></tr></tbody></table>
+</section>
+
+<section id="space">
+  <h2>Space &amp; shape</h2>
+  <p>8pt grid for layout. 4pt and 12pt are permitted inside components only. The live
+  site's stray 88px value is dropped.</p>
+  <div class="ds-cols">
+    <div><table class="table"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead>
+      <tbody><tr><td><code>--space-2xs</code></td><td>4px</td><td><span class="ds-bar" style="width:4px"></span></td></tr>
+<tr><td><code>--space-xs</code></td><td>8px</td><td><span class="ds-bar" style="width:8px"></span></td></tr>
+<tr><td><code>--space-sm</code></td><td>12px</td><td><span class="ds-bar" style="width:12px"></span></td></tr>
+<tr><td><code>--space-md</code></td><td>16px</td><td><span class="ds-bar" style="width:16px"></span></td></tr>
+<tr><td><code>--space-lg</code></td><td>24px</td><td><span class="ds-bar" style="width:24px"></span></td></tr>
+<tr><td><code>--space-xl</code></td><td>32px</td><td><span class="ds-bar" style="width:32px"></span></td></tr>
+<tr><td><code>--space-2xl</code></td><td>48px</td><td><span class="ds-bar" style="width:48px"></span></td></tr>
+<tr><td><code>--space-3xl</code></td><td>64px</td><td><span class="ds-bar" style="width:64px"></span></td></tr></tbody></table></div>
+    <div><table class="table"><thead><tr><th>Token</th><th>Value</th><th></th></tr></thead>
+      <tbody><tr><td><code>--radius-xs</code></td><td>6px</td><td><span class="ds-radius" style="border-radius:6px"></span></td></tr>
+<tr><td><code>--radius-sm</code></td><td>12px</td><td><span class="ds-radius" style="border-radius:12px"></span></td></tr>
+<tr><td><code>--radius-md</code></td><td>24px</td><td><span class="ds-radius" style="border-radius:24px"></span></td></tr>
+<tr><td><code>--radius-lg</code></td><td>40px</td><td><span class="ds-radius" style="border-radius:40px"></span></td></tr>
+<tr><td><code>--radius-full</code></td><td>999px</td><td><span class="ds-radius" style="border-radius:999px"></span></td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section id="components">
+  <h2>Components</h2>
+
+  <h3>Buttons</h3>
+  <div class="ds-demo cluster">
+    <a class="button button--primary" href="#components">Donate</a>
+    <a class="button button--secondary" href="#components">Volunteer</a>
+    <a class="button button--quiet" href="#components">Learn more</a>
+    <button class="button button--primary" disabled>Disabled</button>
+  </div>
+  <p class="small muted">Minimum 44px tall for touch. White on action orange is
+  5.12:1; the live site's white on brand orange was 2.92:1.</p>
+
+  <h3>Card</h3>
+  <div class="ds-demo">
+    <div class="grid">
+      <article class="card">
+        <h4 class="card__title">Robot Riot</h4>
+        <p class="card__meta">Saturdays · Ages 11–18</p>
+        <p class="small">Build and program a competition robot from scratch across a
+        ten-week season.</p>
+        <span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-bot"></use></svg><span class="tag__label">Robot Riot</span></span>
+      </article>
+      <article class="card">
+        <h4 class="card__title">Introduction to Python</h4>
+        <p class="card__meta">Weeknights · No experience needed</p>
+        <p class="small">The starting point for every League track.</p>
+        <span class="tag tag--python"><svg class="tag__icon" aria-hidden="true"><use href="#tag-braces"></use></svg><span class="tag__label">Introduction to Python</span></span>
+      </article>
+    </div>
+  </div>
+
+  <h3>Form field</h3>
+  <div class="ds-demo">
+    <div class="field" style="max-width:360px">
+      <label class="field__label" for="demo-email">Parent email</label>
+      <input class="input" id="demo-email" type="email" placeholder="you@example.com">
+      <span class="field__hint">We use this for schedule changes only.</span>
+    </div>
+  </div>
+</section>
+
+<section id="tags">
+  <h2>Class tags</h2>
+  <p>The site lists 36 classes, which are 29 distinct classes plus
+  variants. Colour cannot identify 29 things — people reliably
+  distinguish about seven categorical hues, fewer at readable contrast. So the tag uses two
+  channels: <strong>colour names the family</strong> (7 of them),
+  <strong>icon names the class</strong> (29 unique). Tags survive
+  greyscale printing and colour-vision deficiency because identity is not carried by colour.</p>
+
+  <table class="table">
+    <thead><tr><th>Swatches</th><th>Family</th><th>Tint</th><th>Ink</th><th>Contrast</th><th>Classes</th></tr></thead>
+    <tbody><tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#ECEDFB"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#5457ED"></span></td>
+      <td>Python &amp; foundations</td>
+      <td><code>#ECEDFB</code></td>
+      <td><code>#5457ED</code></td>
+      <td>4.56:1</td>
+      <td>4</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#FBF2EC"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#B94C0A"></span></td>
+      <td>Java &amp; certification</td>
+      <td><code>#FBF2EC</code></td>
+      <td><code>#B94C0A</code></td>
+      <td>4.64:1</td>
+      <td>2</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#EEF7F9"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#1F7A88"></span></td>
+      <td>Robotics &amp; hardware</td>
+      <td><code>#EEF7F9</code></td>
+      <td><code>#1F7A88</code></td>
+      <td>4.60:1</td>
+      <td>9</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#F2ECFB"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#7C3AED"></span></td>
+      <td>AI</td>
+      <td><code>#F2ECFB</code></td>
+      <td><code>#7C3AED</code></td>
+      <td>4.93:1</td>
+      <td>3</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#F9EEF4"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#C0287A"></span></td>
+      <td>Games &amp; creative</td>
+      <td><code>#F9EEF4</code></td>
+      <td><code>#C0287A</code></td>
+      <td>4.85:1</td>
+      <td>5</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#EEF9F4"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#1B7A4B"></span></td>
+      <td>Labs, career &amp; research</td>
+      <td><code>#EEF9F4</code></td>
+      <td><code>#1B7A4B</code></td>
+      <td>4.96:1</td>
+      <td>5</td>
+    </tr>
+<tr>
+      <td><span class="ds-chip ds-chip--sm" style="background:#F3F3F4"></span>
+          <span class="ds-chip ds-chip--sm" style="background:#5A6270"></span></td>
+      <td>Seasonal &amp; camps</td>
+      <td><code>#F3F3F4</code></td>
+      <td><code>#5A6270</code></td>
+      <td>5.54:1</td>
+      <td>1</td>
+    </tr></tbody>
+  </table>
+
+  <h3>All 29 classes</h3>
+  
+    <h4>Python &amp; foundations <span class="ds-note">— 4 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--python"><svg class="tag__icon" aria-hidden="true"><use href="#tag-braces"></use></svg><span class="tag__label">Introduction to Python</span></span>
+<span class="tag tag--python"><svg class="tag__icon" aria-hidden="true"><use href="#tag-chevrons-up"></use></svg><span class="tag__label">Python Apprentice</span></span>
+<span class="tag tag--python"><svg class="tag__icon" aria-hidden="true"><use href="#tag-gamepad-2"></use></svg><span class="tag__label">Python Games</span></span>
+<span class="tag tag--python"><svg class="tag__icon" aria-hidden="true"><use href="#tag-orbit"></use></svg><span class="tag__label">Python OrbitLab</span></span></div>
+    <h4>Java &amp; certification <span class="ds-note">— 2 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--java"><svg class="tag__icon" aria-hidden="true"><use href="#tag-coffee"></use></svg><span class="tag__label">Java Weekly Classes</span></span>
+<span class="tag tag--java"><svg class="tag__icon" aria-hidden="true"><use href="#tag-award"></use></svg><span class="tag__label">CSA AP Prep</span></span></div>
+    <h4>Robotics &amp; hardware <span class="ds-note">— 9 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-bot"></use></svg><span class="tag__label">Robot Riot</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-wrench"></use></svg><span class="tag__label">Robot Garage Projects</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-hard-hat"></use></svg><span class="tag__label">Robot Garage Apprentice</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-fan"></use></svg><span class="tag__label">Motors Clinic</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-flame"></use></svg><span class="tag__label">Soldering Clinic</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-cpu"></use></svg><span class="tag__label">Hour of Micro:bit</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-trophy"></use></svg><span class="tag__label">FIRST Robot Programming</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-compass"></use></svg><span class="tag__label">Robotics Explorers</span></span>
+<span class="tag tag--robotics"><svg class="tag__icon" aria-hidden="true"><use href="#tag-rocket"></use></svg><span class="tag__label">Robotics Team Head Start</span></span></div>
+    <h4>AI <span class="ds-note">— 3 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--ai"><svg class="tag__icon" aria-hidden="true"><use href="#tag-sparkles"></use></svg><span class="tag__label">AI Agents</span></span>
+<span class="tag tag--ai"><svg class="tag__icon" aria-hidden="true"><use href="#tag-stethoscope"></use></svg><span class="tag__label">AI Project Clinic</span></span>
+<span class="tag tag--ai"><svg class="tag__icon" aria-hidden="true"><use href="#tag-brain-circuit"></use></svg><span class="tag__label">AI-Driven Robotics</span></span></div>
+    <h4>Games &amp; creative <span class="ds-note">— 5 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--games"><svg class="tag__icon" aria-hidden="true"><use href="#tag-joystick"></use></svg><span class="tag__label">MakeCode Arcade Games</span></span>
+<span class="tag tag--games"><svg class="tag__icon" aria-hidden="true"><use href="#tag-monitor-play"></use></svg><span class="tag__label">Tech Arcade</span></span>
+<span class="tag tag--games"><svg class="tag__icon" aria-hidden="true"><use href="#tag-dice-5"></use></svg><span class="tag__label">Game Making</span></span>
+<span class="tag tag--games"><svg class="tag__icon" aria-hidden="true"><use href="#tag-layout-template"></use></svg><span class="tag__label">Build an Online Portfolio</span></span>
+<span class="tag tag--games"><svg class="tag__icon" aria-hidden="true"><use href="#tag-gift"></use></svg><span class="tag__label">Holiday SLAMS</span></span></div>
+    <h4>Labs, career &amp; research <span class="ds-note">— 5 classes</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--labs"><svg class="tag__icon" aria-hidden="true"><use href="#tag-flask-conical"></use></svg><span class="tag__label">League Labs Internship</span></span>
+<span class="tag tag--labs"><svg class="tag__icon" aria-hidden="true"><use href="#tag-briefcase"></use></svg><span class="tag__label">League at Work</span></span>
+<span class="tag tag--labs"><svg class="tag__icon" aria-hidden="true"><use href="#tag-clipboard-check"></use></svg><span class="tag__label">Project Clinic</span></span>
+<span class="tag tag--labs"><svg class="tag__icon" aria-hidden="true"><use href="#tag-microscope"></use></svg><span class="tag__label">Summer Research</span></span>
+<span class="tag tag--labs"><svg class="tag__icon" aria-hidden="true"><use href="#tag-printer"></use></svg><span class="tag__label">HTH Ender Session</span></span></div>
+    <h4>Seasonal &amp; camps <span class="ds-note">— 1 class</span></h4>
+    <div class="cluster ds-tagrow"><span class="tag tag--seasonal"><svg class="tag__icon" aria-hidden="true"><use href="#tag-snowflake"></use></svg><span class="tag__label">Winter Camps</span></span></div>
+
+  <h3>Rules</h3>
+  <ul class="small">
+    <li>Colour encodes the subject family (7). Icon encodes the specific class (29).</li><li>Every tag shows its icon. The icon is the identity channel, not ornament.</li><li>A variant (Meetup, year, location) inherits its parent&#x27;s colour and icon and appends a plain-text qualifier. It never gets its own colour or icon.</li><li>Adding a class means picking an existing family and an unused Lucide icon. No new colours.</li><li>There is never an eighth family. A class that does not fit is Seasonal &amp; camps.</li><li>Icon-only tags are allowed in dense tables but require a tooltip and an aria-label.</li>
+  </ul>
+
+  <h3>What this replaces</h3>
+  <p class="small">Six flat-UI defaults — none from the brand, covering only six of
+  29 classes, two failing contrast badly (<code>#F89820</code> at
+  2.21:1, <code>#2ECC71</code> at
+  2.10:1), with a Robotics red close enough to brand orange
+  to read as a rendering fault.</p>
+</section>
+
+<section id="logo">
+  <h2>Logo</h2>
+  <p>Logo rules come from the 2014 Branding guide, which remains authoritative on the mark
+  itself, with one amendment.</p>
+  <ul>
+    <li><strong>Two primary lockups, chosen by available space, not preference.</strong>
+    Horizontal in a constrained row — site header, email signature, letterhead. Stacked
+    everywhere else. No single file does both jobs.</li>
+    <li><strong>The single-figure mark is a small-space exception.</strong> This amends the
+    2014 "always a group of people" rule. <code>logo_girl_flag.png</code> may be used as an
+    icon or spot illustration, never as a logo, because five figures become a smudge at 24px.</li>
+    <li><strong>The horizontal lockup was rebuilt.</strong> The shipped
+    <code>logo_JTL_horiz.png</code> was 816 × 232 in an 8-bit palette, with no usable
+    resolution above 1×, so it softened on every retina display. It was reconstructed by
+    compositing the figures cropped from the 2889px <code>logo_white.png</code> with the
+    2887px <code>wordmark.png</code> at the original's measured proportions (wordmark height
+    0.573 × figures height, gap 0.172 × figures height), yielding a 4958 × 1400 master in
+    orange, white and black plus 1×/2×/3× exports.</li>
+    <li><strong>Never use a fragment alone.</strong> <code>bolt.png</code> is part of the
+    mark, not a mark.</li>
+  </ul>
+  <p class="small muted">Asset files are not vendored in this package. They live at
+  images.jointheleague.org; see <code>DESIGN-SYSTEM.md</code> for the retire list.</p>
+</section>
+
+<section id="open">
+  <h2>Open questions</h2>
+  <ul>
+    <li>The live site runs two token systems at once — hand-written <code>--color-*</code>
+    and a shadcn/Tailwind HSL layer. They disagree about orange (<code>#F37121</code> vs
+    <code>#F97316</code>) and which one wins depends on selector order. One must go.</li>
+    <li><code>figures_text_boy.png</code> needs renaming. The canonical primary should not be
+    called "boy".</li>
+    <li>Vector masters (SVG/EPS) do not exist. Deferred, not resolved.</li>
+    <li>Three superseded PDFs should be archived in Drive: the 2020 colour guide, the 2024
+    colours-and-web guide, and the colour section of the 2014 guide.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="container section--tight">
+  <p class="small muted">The LEAGUE Design System v1.0 · generated by
+  <code>tools/build_docs.py</code> from <code>tokens/tokens.json</code> and
+  <code>data/class-tags.json</code>. Icons: Lucide v1.31.0, ISC.</p>
+</footer>
+</body>
+</html>

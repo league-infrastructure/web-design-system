@@ -1,0 +1,67 @@
+{
+  "$schema": "https://jointheleague.org/schemas/class-tags-1.json",
+  "version": "1.0.0",
+  "generated": "2026-08-11",
+  "source": "jointheleague.org/classes and /programs, pulled 2026-08-11",
+  "iconSet": { "name": "lucide-static", "version": "1.31.0", "license": "ISC" },
+  "rules": [
+    "Colour encodes the subject family (7). Icon encodes the specific class (29).",
+    "Every tag shows its icon. The icon is the identity channel, not ornament.",
+    "A variant (Meetup, year, location) inherits its parent's colour and icon and appends a plain-text qualifier. It never gets its own colour or icon.",
+    "Adding a class means picking an existing family and an unused Lucide icon. No new colours.",
+    "There is never an eighth family. A class that does not fit is Seasonal & camps.",
+    "Icon-only tags are allowed in dense tables but require a tooltip and an aria-label."
+  ],
+  "families": [
+    { "id": "python",   "name": "Python & foundations",   "tint": "#ECEDFB", "ink": "#5457ED", "note": "Reuses brand indigo." },
+    { "id": "java",     "name": "Java & certification",   "tint": "#FBF2EC", "ink": "#B94C0A", "note": "Reuses brand action orange." },
+    { "id": "robotics", "name": "Robotics & hardware",    "tint": "#EEF7F9", "ink": "#1F7A88" },
+    { "id": "ai",       "name": "AI",                     "tint": "#F2ECFB", "ink": "#7C3AED" },
+    { "id": "games",    "name": "Games & creative",       "tint": "#F9EEF4", "ink": "#C0287A" },
+    { "id": "labs",     "name": "Labs, career & research","tint": "#EEF9F4", "ink": "#1B7A4B" },
+    { "id": "seasonal", "name": "Seasonal & camps",       "tint": "#F3F3F4", "ink": "#5A6270" }
+  ],
+  "classes": [
+    { "id": "intro-python",         "name": "Introduction to Python",   "family": "python",   "icon": "braces" },
+    { "id": "python-apprentice",    "name": "Python Apprentice",        "family": "python",   "icon": "chevrons-up" },
+    { "id": "python-games",         "name": "Python Games",             "family": "python",   "icon": "gamepad-2" },
+    { "id": "python-orbitlab",      "name": "Python OrbitLab",          "family": "python",   "icon": "orbit" },
+    { "id": "java-weekly",          "name": "Java Weekly Classes",      "family": "java",     "icon": "coffee" },
+    { "id": "csa-ap-prep",          "name": "CSA AP Prep",              "family": "java",     "icon": "award" },
+    { "id": "robot-riot",           "name": "Robot Riot",               "family": "robotics", "icon": "bot" },
+    { "id": "robot-garage-projects","name": "Robot Garage Projects",    "family": "robotics", "icon": "wrench" },
+    { "id": "robot-garage-apprentice","name": "Robot Garage Apprentice","family": "robotics", "icon": "hard-hat" },
+    { "id": "motors-clinic",        "name": "Motors Clinic",            "family": "robotics", "icon": "fan" },
+    { "id": "soldering-clinic",     "name": "Soldering Clinic",         "family": "robotics", "icon": "flame" },
+    { "id": "hour-of-microbit",     "name": "Hour of Micro:bit",        "family": "robotics", "icon": "cpu" },
+    { "id": "first-robot-programming","name": "FIRST Robot Programming","family": "robotics", "icon": "trophy" },
+    { "id": "robotics-explorers",   "name": "Robotics Explorers",       "family": "robotics", "icon": "compass" },
+    { "id": "robotics-head-start",  "name": "Robotics Team Head Start", "family": "robotics", "icon": "rocket" },
+    { "id": "ai-agents",            "name": "AI Agents",                "family": "ai",       "icon": "sparkles" },
+    { "id": "ai-project-clinic",    "name": "AI Project Clinic",        "family": "ai",       "icon": "stethoscope" },
+    { "id": "ai-driven-robotics",   "name": "AI-Driven Robotics",       "family": "ai",       "icon": "brain-circuit" },
+    { "id": "makecode-arcade",      "name": "MakeCode Arcade Games",    "family": "games",    "icon": "joystick" },
+    { "id": "tech-arcade",          "name": "Tech Arcade",              "family": "games",    "icon": "monitor-play" },
+    { "id": "game-making",          "name": "Game Making",              "family": "games",    "icon": "dice-5" },
+    { "id": "online-portfolio",     "name": "Build an Online Portfolio","family": "games",    "icon": "layout-template" },
+    { "id": "holiday-slams",        "name": "Holiday SLAMS",            "family": "games",    "icon": "gift" },
+    { "id": "league-labs-internship","name": "League Labs Internship",  "family": "labs",     "icon": "flask-conical" },
+    { "id": "league-at-work",       "name": "League at Work",           "family": "labs",     "icon": "briefcase" },
+    { "id": "project-clinic",       "name": "Project Clinic",           "family": "labs",     "icon": "clipboard-check" },
+    { "id": "summer-research",      "name": "Summer Research",          "family": "labs",     "icon": "microscope" },
+    { "id": "hth-ender",            "name": "HTH Ender Session",        "family": "labs",     "icon": "printer" },
+    { "id": "winter-camps",         "name": "Winter Camps",             "family": "seasonal", "icon": "snowflake" }
+  ],
+  "replaces": {
+    "note": "The live site shipped six flat-UI subject colours covering only six of 29 classes. Two failed contrast badly.",
+    "retired": {
+      "--color-python": "#306998",
+      "--color-robotics": "#E74C3C",
+      "--color-games": "#2ECC71",
+      "--color-electronics": "#9B59B6",
+      "--color-web": "#3498DB",
+      "--color-java": "#F89820",
+      "--color-default": "#95A5A6"
+    }
+  }
+}

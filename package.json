@@ -1,0 +1,20 @@
+{
+  "name": "@jointheleague/design-system",
+  "version": "1.0.0",
+  "description": "The LEAGUE Design System — tokens, stylesheet, and class-tag system.",
+  "license": "UNLICENSED",
+  "private": true,
+  "files": ["tokens", "css", "data", "icons", "fonts", "design-system.html", "DESIGN-SYSTEM.md"],
+  "exports": {
+    "./css": "./css/league.css",
+    "./tokens.css": "./tokens/tokens.css",
+    "./tailwind.css": "./tokens/tailwind.css",
+    "./tokens.json": "./tokens/tokens.json",
+    "./class-tags.json": "./data/class-tags.json",
+    "./sprite": "./icons/class-tags.svg"
+  },
+  "scripts": {
+    "build": "python3 tools/build.py && python3 tools/build_docs.py",
+    "check": "python3 tools/build.py --check"
+  }
+}

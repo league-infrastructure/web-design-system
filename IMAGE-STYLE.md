@@ -22,6 +22,33 @@ Colors, type and logo rules are in [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
   lightning bolt, as on the laptop lid, is a nice touch.
 - **Low contrast and uncluttered.** One clear subject, plenty of empty space.
 
+## Sample images
+
+Open these before drawing. New images should look like they belong to the same set: match the
+line work, color and paper texture, not the subject.
+
+**Fall pumpkins.** The cream-paper look, and the best example of an open composition:
+decoration along the bottom edge, everything else empty. It carries the LEAGUE logo; leave
+the logo out of new images.
+
+![Fall pumpkins: inked watercolor pumpkins along the bottom of cream paper](https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/fall-pumpkins.jpg)
+
+https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/fall-pumpkins.jpg
+
+**Thanksgiving turkey.** The character style and a programming nod. Its subject sits closer
+to the middle than a new wallpaper's should.
+
+![Thanksgiving turkey: a cartoon turkey typing on a laptop in an autumn field](https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/thanksgiving-turkey.jpg)
+
+https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/thanksgiving-turkey.jpg
+
+**Christmas tree.** The night version: the same ink and watercolor on deep teal, with the
+subject in the right third.
+
+![Christmas tree: a decorated tree in snow against a deep teal night](https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/christmas-tree.jpg)
+
+https://raw.githubusercontent.com/league-infrastructure/web-design-system/main/image-style/christmas-tree.jpg
+
 ## Do not include
 
 - Text, letters, dates or numbers.
